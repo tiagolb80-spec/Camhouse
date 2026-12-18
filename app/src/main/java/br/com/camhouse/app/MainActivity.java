@@ -34,10 +34,6 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient());
         setContentView(web);
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            WebView.enableSafeBrowsing(this, null);
-        }
         web.loadUrl("file:///android_asset/index.html");
     }
 
