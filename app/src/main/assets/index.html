@@ -100,6 +100,14 @@ main{max-width:760px;padding:13px 13px 28px}
 .nav button{font-size:10px;min-width:58px}
 .nav button b{font-size:21px}
 @media(max-width:390px){.hero{min-height:260px}.hero h2{font-size:24px}.logo{width:48px;height:48px}.logo svg{width:43px;height:43px}}
+
+/* FUNDO FOTOGRÁFICO CAMHOUSE — imagem aplicada em toda a experiência */
+html{min-height:100%;background:#020711}
+body{position:relative;isolation:isolate;background:rgba(2,7,17,.80)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(2,7,17,.70),rgba(2,7,17,.84)),url("camhouse-background.webp") center 38%/cover no-repeat;opacity:1;pointer-events:none}
+header{background:rgba(2,7,17,.88)}
+#cameraGrid .cam,.card{background:linear-gradient(145deg,rgba(10,28,48,.91),rgba(3,9,20,.94))}
+.nav{background:rgba(2,7,17,.96)}
 </style></head><body>
 <header><div class="brand"><div class="logo"><svg viewBox="0 0 108 108" aria-label="Escudo Camhouse"><path d="M54 5 96 22 92 63Q86 88 54 103 22 88 16 63L12 22Z" fill="#09294c" stroke="#39baff" stroke-width="3"/><path d="m27 49 27-22 27 22-5 6-22-17-22 17Z" fill="#eaf8ff"/><path d="M36 50h36v20H36z" fill="#cceaff"/><circle cx="54" cy="60" r="13" fill="#061329" stroke="#55c8ff" stroke-width="3"/><circle cx="54" cy="60" r="7" fill="#020914" stroke="#bdeaff" stroke-width="2"/><circle cx="57" cy="56" r="3" fill="#36b8ff"/></svg></div><div><h1>Camhouse</h1><div class="sub">Sua casa. Sua segurança. Seu controle.</div></div><div class="status" id="topStatus">CONFIGURAÇÃO</div></div></header>
 <main>
@@ -112,7 +120,7 @@ main{max-width:760px;padding:13px 13px 28px}
   <p>Monitoramento com privacidade, controle e liberdade para escolher onde suas gravações ficam.</p>
   <div class="hero-foot"><i></i> PRIVACIDADE EM PRIMEIRO LUGAR</div>
  </div>
- <div class="hero-art" aria-label="Casa Camhouse iluminada à noite"><img src="camhouse-house.jpg" alt="Casa moderna iluminada à noite"></div>
+ <div class="hero-art" aria-label="Casa Camhouse iluminada à noite"><img src="camhouse-background.webp" alt="Casa moderna iluminada à noite"></div>
 </div>
 <div class="sectionhead"><div><h2>Visão geral</h2><div class="muted">Seu sistema de monitoramento</div></div><button class="btn" onclick="show('cameras')">+ Câmera</button></div>
 <div class="grid" id="cameraGrid"></div>
