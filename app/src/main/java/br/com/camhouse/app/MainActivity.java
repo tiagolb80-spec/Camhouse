@@ -2,7 +2,6 @@ package br.com.camhouse.app;
 
 import android.app.Activity;
 import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
@@ -48,9 +47,16 @@ public class MainActivity extends Activity {
             try { p = Integer.parseInt(port); } catch (Exception e) { p = 554; }
             if (p < 1 || p > 65535) p = 554;
             String safePath = (path == null || !path.startsWith("/") || path.contains(" ") || path.contains("..")) ? "/onvif1" : path;
-            Intent intent = new Intent(MainActivity.this, CameraPlayerActivity.class);
-            intent.putExtra("rtsp_url", "rtsp://" + host + ":" + p + safePath);
-            startActivity(intent);
+            final String rtspUrl = "rtsp://" + host + ":" + p + safePath;
+            runOnUiThread(() -> {
+                try {
+                    Intent intent = new Intent(MainActivity.this, CameraPlayerActivity.class);
+                    intent.putExtra("rtsp_url", rtspUrl);
+                    startActivity(intent);
+                } catch (Exception e) {
+                    android.util.Log.e("Camhouse", "Falha ao abrir player RTSP", e);
+                }
+            });
         }
     }
 
