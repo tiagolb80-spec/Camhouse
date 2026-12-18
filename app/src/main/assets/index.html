@@ -64,6 +64,42 @@ input,select{background:#050c16;border-color:#203b59;border-radius:12px}input:fo
 .hero-art svg{display:block;width:100%;height:auto;max-height:235px;filter:drop-shadow(0 10px 24px #008cff25)}
 .logo svg{width:37px;height:37px;display:block}
 @media(max-width:480px){.hero{grid-template-columns:1fr;gap:12px;padding:20px 17px 13px}.hero-copy{max-width:100%}.hero h2{max-width:290px}.hero-art{margin:-5px -4px 0;max-height:175px;overflow:hidden}.hero-art svg{max-height:175px;width:100%}.hero-foot{margin-top:13px}}
+
+/* CAMHOUSE — layout refinado seguindo a referência visual aprovada */
+header{padding:12px 17px;background:linear-gradient(180deg,#02050d 0%,#050b18 100%);border-bottom:1px solid #176fc5}
+.logo{width:54px;height:54px;border-radius:17px;background:radial-gradient(circle at 50% 45%,#0b65b5,#031329 72%);border:1px solid #38baff;box-shadow:0 0 12px #008cffaa,0 0 30px #006bff55}
+.logo svg{width:48px;height:48px;padding:1px}
+h1{font-size:25px;letter-spacing:1px;text-transform:none}
+.sub{font-size:10px;letter-spacing:.45px;text-transform:none;color:#b5d8fa}
+main{max-width:760px;padding:13px 13px 28px}
+.hero{display:flex;min-height:285px;position:relative;align-items:flex-end;overflow:hidden;padding:0;border:1px solid #168cff;border-radius:22px;background:#020916;box-shadow:0 0 22px #007bff55,inset 0 0 25px #0b64bd44}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#020713 0%,#020713dd 23%,#02071330 70%,#02071322 100%),radial-gradient(ellipse at 50% 20%,#087bff66,transparent 62%);z-index:1}
+.hero-copy{z-index:2;max-width:100%;padding:18px 19px 18px}
+.hero-kicker{letter-spacing:1.7px;color:#75caff}
+.hero h2{font-size:27px;max-width:320px;margin:8px 0}
+.hero p{max-width:330px;color:#d1e4f7;font-size:12px}
+.hero-art{position:absolute;inset:0;margin:0;z-index:0;align-items:center;justify-content:center}
+.hero-art svg{height:100%;width:100%;max-height:none;object-fit:cover;opacity:.78;filter:saturate(1.2) contrast(1.08)}
+.hero-art svg rect:first-of-type{fill:#061a32}
+.hero-foot{font-size:10px;letter-spacing:.6px}
+.sectionhead{margin:19px 2px 11px}
+.sectionhead h2{font-size:17px;font-weight:800}
+#cameraGrid .cam{min-height:160px;padding:0;border-radius:17px;overflow:hidden;background:linear-gradient(145deg,#102b49,#040b17 76%);border:1px solid #278bd0;box-shadow:0 0 12px #007bff25}
+#cameraGrid .cam:before{content:"";display:block;height:78px;background:radial-gradient(ellipse at 50% 100%,#1b8fd0aa,transparent 70%),linear-gradient(135deg,#173b5b,#071323 55%,#0c2942);border-bottom:1px solid #1c5b8e}
+#cameraGrid .cam:nth-child(2):before{background:radial-gradient(ellipse at 70% 80%,#d08a3b66,transparent 60%),linear-gradient(135deg,#283b4b,#101925 55%,#0b1b2b)}
+#cameraGrid .cam:nth-child(3):before{background:radial-gradient(ellipse at 35% 80%,#31b97866,transparent 60%),linear-gradient(135deg,#174d42,#071a20 70%)}
+#cameraGrid .cam:nth-child(4):before{background:radial-gradient(ellipse at 70% 80%,#b6c8d966,transparent 60%),linear-gradient(135deg,#34485c,#101c2a 70%)}
+#cameraGrid .camtop{position:absolute;top:12px;left:12px;right:12px;z-index:1}
+#cameraGrid .camicon{background:#04172bcf;border:1px solid #55bfff;color:#b9e8ff}
+#cameraGrid .cam h3{margin:9px 12px 2px;font-size:14px}
+#cameraGrid .cam p{margin:0 12px}
+#cameraGrid .cam .pill{margin:7px 12px 10px}
+.card{border-color:#174b79;background:linear-gradient(145deg,#0b1b30,#030914);box-shadow:0 8px 24px #0008,0 0 12px #006bff18}
+.btn{border-radius:22px}
+.nav{padding-top:10px;background:#020711f5;border-top:1px solid #1765a7}
+.nav button{font-size:10px;min-width:58px}
+.nav button b{font-size:21px}
+@media(max-width:390px){.hero{min-height:260px}.hero h2{font-size:24px}.logo{width:48px;height:48px}.logo svg{width:43px;height:43px}}
 </style></head><body>
 <header><div class="brand"><div class="logo"><svg viewBox="0 0 108 108" aria-label="Escudo Camhouse"><path d="M54 5 96 22 92 63Q86 88 54 103 22 88 16 63L12 22Z" fill="#09294c" stroke="#39baff" stroke-width="3"/><path d="m27 49 27-22 27 22-5 6-22-17-22 17Z" fill="#eaf8ff"/><path d="M36 50h36v20H36z" fill="#cceaff"/><circle cx="54" cy="60" r="13" fill="#061329" stroke="#55c8ff" stroke-width="3"/><circle cx="54" cy="60" r="7" fill="#020914" stroke="#bdeaff" stroke-width="2"/><circle cx="57" cy="56" r="3" fill="#36b8ff"/></svg></div><div><h1>Camhouse</h1><div class="sub">Sua casa. Sua segurança. Seu controle.</div></div><div class="status" id="topStatus">CONFIGURAÇÃO</div></div></header>
 <main>
