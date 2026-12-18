@@ -34,7 +34,7 @@ public class CameraPlayerActivity extends Activity {
         player=new ExoPlayer.Builder(this).build(); playerView.setPlayer(player);
         player.addListener(new Player.Listener(){
             @Override public void onPlaybackStateChanged(int s){if(s==Player.STATE_BUFFERING)status.setText("Estabelecendo transmissão…");else if(s==Player.STATE_READY)status.setText("Transmissão ao vivo • conexão local");}
-            @Override public void onPlayerError(PlaybackException e){status.setText("Não foi possível reproduzir. Verifique se a câmera está ligada e se o caminho RTSP está correto. ("+e.errorCodeName+")");}
+            @Override public void onPlayerError(PlaybackException e){status.setText("Não foi possível reproduzir. Verifique se a câmera está ligada e se o caminho RTSP está correto.");}
         });
         RtspMediaSource.Factory factory=new RtspMediaSource.Factory();
         player.setMediaSource(factory.createMediaSource(MediaItem.fromUri(url)));
