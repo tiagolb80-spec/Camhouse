@@ -108,25 +108,44 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradi
 header{background:rgba(2,7,17,.88)}
 #cameraGrid .cam,.card{background:linear-gradient(145deg,rgba(10,28,48,.91),rgba(3,9,20,.94))}
 .nav{background:rgba(2,7,17,.96)}
+
+header.topbar{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:linear-gradient(180deg,#020611,#030a18);border:0;box-shadow:none;position:relative}
+.menuBtn{border:0;background:none;color:#f4f8ff;font-size:27px;padding:0;line-height:1}
+.topActions{display:flex;align-items:center;gap:22px;color:#e9f6ff;font-size:23px}
+.topShield{display:grid;place-items:center;width:28px;height:30px;background:#0b8d48;color:#fff;border:2px solid #4bff9a;clip-path:polygon(50% 0,100% 18%,91% 70%,50% 100%,9% 70%,0 18%);font-size:17px;font-weight:900}
+.brandHero{position:relative;isolation:isolate;overflow:hidden;min-height:420px;margin:-2px -13px 15px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:30px 12px 20px;background:#031127 url("camhouse-background.webp") center 60%/cover no-repeat}
+.brandHero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(1,8,22,.38),rgba(1,8,22,.20) 45%,rgba(1,8,22,.72)),radial-gradient(ellipse at 50% 28%,#087dff66,transparent 56%)}
+.brandGlow{position:absolute;z-index:-1;width:95%;height:280px;top:30px;border-radius:50%;border:1px solid #168cff66;box-shadow:0 0 35px #078bff55,inset 0 0 35px #078bff22}
+.brandEmblem{width:175px;height:175px;filter:drop-shadow(0 0 12px #079bff) drop-shadow(0 0 28px #007bff99);margin:0 auto 3px}
+.brandName{font-size:clamp(40px,11vw,54px);line-height:1;font-weight:850;letter-spacing:-1.7px;color:#f6fbff;text-shadow:0 3px 2px #102c4c,0 0 20px #75caffaa}
+.brandSlogan{font-size:clamp(13px,3.7vw,17px);font-weight:650;color:#f1f7ff;margin-top:8px;text-shadow:0 2px 7px #000}
+.systemStatus{display:flex;align-items:center;gap:14px;margin:0 auto 17px;padding:12px 18px;width:86%;border:1px solid #168dff;border-radius:18px;background:linear-gradient(100deg,#031426ee,#061b2dee);box-shadow:0 0 18px #007bff44}
+.statusCheck{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#55ff9d;border:3px solid #27e783;font-size:26px;box-shadow:0 0 16px #17e87977}
+.systemStatus strong{display:block;color:#53f28e;font-size:19px;text-align:left}
+.systemStatus small{display:block;color:#c6d8ec;font-size:12px;text-align:left;margin-top:2px}
+.sectionhead{margin:15px 2px 11px}.sectionhead h2{font-size:18px}
+#cameraGrid .cam{min-height:137px;border-radius:17px;position:relative}
+#cameraGrid .cam:before{height:83px}
+#cameraGrid .cam h3{margin-top:8px}
+.allCameras{display:flex;align-items:center;justify-content:space-between;gap:12px;width:88%;margin:17px auto 20px;padding:14px 22px;border-radius:28px;border:1px solid #168fff;background:linear-gradient(100deg,#06182d,#063b70 55%,#03162b);color:#f1f8ff;box-shadow:0 0 20px #008cff55;font-size:15px;font-weight:700;text-align:left}
+.allCameras .cameraGlyph{font-size:28px;color:#62c9ff;text-shadow:0 0 12px #009dff}
+.allCameras b{font-size:32px;color:#39c4ff;font-weight:400}
+@media(max-width:390px){.brandHero{min-height:390px;padding-top:25px}.brandEmblem{width:158px;height:158px}.systemStatus{width:92%}.allCameras{width:94%}}
 </style></head><body>
-<header><div class="brand"><div class="logo"><svg viewBox="0 0 108 108" aria-label="Escudo Camhouse"><path d="M54 5 96 22 92 63Q86 88 54 103 22 88 16 63L12 22Z" fill="#09294c" stroke="#39baff" stroke-width="3"/><path d="m27 49 27-22 27 22-5 6-22-17-22 17Z" fill="#eaf8ff"/><path d="M36 50h36v20H36z" fill="#cceaff"/><circle cx="54" cy="60" r="13" fill="#061329" stroke="#55c8ff" stroke-width="3"/><circle cx="54" cy="60" r="7" fill="#020914" stroke="#bdeaff" stroke-width="2"/><circle cx="57" cy="56" r="3" fill="#36b8ff"/></svg></div><div><h1>Camhouse</h1><div class="sub">Sua casa. Sua segurança. Seu controle.</div></div><div class="status" id="topStatus">CONFIGURAÇÃO</div></div></header>
+<header class="topbar"><button class="menuBtn" onclick="show(&quot;settings&quot;)" aria-label="Menu">☰</button><div class="topActions"><span>♧</span><span class="topShield">✓</span></div></header>
 <main>
 <section class="page active" id="home">
 
-<div class="hero">
- <div class="hero-copy">
-  <div class="hero-kicker">CAMHOUSE • SEGURANÇA RESIDENCIAL</div>
-  <h2>Sua casa.<br>Sempre sob seu olhar.</h2>
-  <p>Monitoramento com privacidade, controle e liberdade para escolher onde suas gravações ficam.</p>
-  <div class="hero-foot"><i></i> PRIVACIDADE EM PRIMEIRO LUGAR</div>
- </div>
- <div class="hero-art" aria-label="Casa Camhouse iluminada à noite"><img src="camhouse-background.webp" alt="Casa moderna iluminada à noite"></div>
-</div>
-<div class="sectionhead"><div><h2>Visão geral</h2><div class="muted">Seu sistema de monitoramento</div></div><button class="btn" onclick="show('cameras')">+ Câmera</button></div>
-<div class="grid" id="cameraGrid"></div>
-<div class="sectionhead"><h2>Inteligência Camhouse</h2><span class="muted">Processamento local</span></div><div class="card"><div class="row"><div><div class="cardtitle">Motor de IA no celular</div><div class="muted">Detecção de objetos preparada para processamento no aparelho</div></div><div class="camicon">✧</div></div><div class="cloudstate"><i style="background:var(--amber)"></i><span class="small">Motor local integrado • aguardando conexão dos fluxos de vídeo</span></div><div class="small" style="margin-top:10px">As próximas integrações vão habilitar análise de pessoas, veículos e animais e melhoria de imagem. Nenhum vídeo será enviado para análise em nuvem.</div></div><div class="sectionhead"><h2>Gravação</h2><span class="muted">Preferência global</span></div>
-<div class="card"><div class="cardtitle">Modo de gravação</div><div class="muted">Escolha como deseja registrar suas câmeras.</div><div class="choice" style="margin-top:13px"><button id="continuous" onclick="setMode('continuous')">◉ Contínua</button><button id="motion" onclick="setMode('motion')">⌁ Movimento</button><button id="both" onclick="setMode('both')">⇄ Ambos</button></div><div class="small" id="modeDesc" style="margin-top:12px"></div></div>
-<div class="sectionhead"><h2>Nuvem</h2></div><div class="card"><div class="row"><div><div class="cardtitle">Conta de armazenamento</div><div class="muted" id="cloudSummary">Nenhuma conta configurada</div></div><div class="camicon">☁</div></div><div class="cloudstate"><i></i><span class="small" id="cloudState">Aguardando configuração</span></div><button class="btn secondary full" onclick="show('cloud')">Configurar conta na nuvem</button></div>
+
+<div class="brandHero"><div class="brandGlow"></div>
+<svg class="brandEmblem" viewBox="0 0 240 240" role="img" aria-label="Casa com câmera dentro de escudo">
+<defs><linearGradient id="shieldG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7ffff"/><stop offset=".45" stop-color="#54caff"/><stop offset="1" stop-color="#0755a8"/></linearGradient><linearGradient id="houseG" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#82cfff"/></linearGradient><radialGradient id="lensG"><stop stop-color="#4dd4ff"/><stop offset=".25" stop-color="#06182e"/><stop offset=".7" stop-color="#020711"/><stop offset="1" stop-color="#4dbdff"/></radialGradient></defs>
+<path d="M120 9 213 47 204 139Q190 196 120 229 50 196 36 139L27 47Z" fill="#04162c" stroke="url(#shieldG)" stroke-width="8"/><path d="m55 105 65-54 65 54-14 17-51-42-51 42Z" fill="url(#houseG)"/><path d="M75 108h90v76H75z" fill="url(#houseG)"/><path d="M145 91h20V64h-20z" fill="#eaf8ff"/><circle cx="124" cy="137" r="38" fill="#06172b" stroke="#4fcaff" stroke-width="7"/><circle cx="124" cy="137" r="27" fill="url(#lensG)" stroke="#d9f5ff" stroke-width="3"/><circle cx="132" cy="128" r="8" fill="#a9eaff"/><circle cx="115" cy="148" r="4" fill="#20aaff"/></svg>
+<div class="brandName">Camhouse</div><div class="brandSlogan">Sua casa, suas imagens, seus dados.</div></div>
+<div class="systemStatus"><span class="statusCheck">✓</span><div><strong>Tudo certo!</strong><small>Sistema de monitoramento ativo</small></div></div>
+<div class="sectionhead"><div><h2>Suas câmeras</h2></div><button class="btn" onclick="show(&quot;cameras&quot;)">+ Câmera</button></div>
+
+<button class="allCameras" onclick="show(&quot;cameras&quot;)"><span class="cameraGlyph">▣</span><span>Visualizar Todas<br>as Câmeras</span><b>›</b></button><div class="sectionhead"><h2>Nuvem</h2></div><div class="card"><div class="row"><div><div class="cardtitle">Conta de armazenamento</div><div class="muted" id="cloudSummary">Nenhuma conta configurada</div></div><div class="camicon">☁</div></div><div class="cloudstate"><i></i><span class="small" id="cloudState">Aguardando configuração</span></div><button class="btn secondary full" onclick="show('cloud')">Configurar conta na nuvem</button></div>
 <div class="notice">Esta versão inicial prepara o cadastro e as preferências. A transmissão ONVIF/RTSP e a gravação real serão ativadas quando conectarmos o servidor gravador e o serviço de nuvem.</div>
 </section>
 <section class="page" id="cameras"><div class="sectionhead"><div><h2>Minhas câmeras</h2><div class="muted">Cadastro de dispositivos ONVIF</div></div><button class="btn" onclick="newCamera()">+ Adicionar</button></div><div id="cameraList"></div><div class="card" id="cameraForm" style="display:none"><div class="cardtitle" id="cameraFormTitle">Adicionar câmera</div><label>Nome da câmera</label><input id="camName" placeholder="Ex.: Entrada da casa"><label>Endereço IP ou host</label><input id="camHost" placeholder="Ex.: 192.168.1.120"><div class="row"><div style="flex:1"><label>Porta ONVIF</label><input id="camPort" type="number" value="8899"></div><div style="flex:1"><label>Perfil de vídeo</label><select id="camProfile"><option>720p</option><option>1080p</option><option>Automático</option></select></div></div><label>Usuário da câmera</label><input id="camUser" placeholder="Usuário ONVIF"><label>Senha ONVIF (não salva nesta versão)</label><input id="camPass" type="password" placeholder="Será solicitada novamente na integração"><div class="notice">Por segurança, a senha não será armazenada nesta versão. Não reutilize a senha principal do roteador.</div><button class="btn full" onclick="saveCamera()">Salvar câmera</button><button class="btn secondary full" onclick="cancelCamera()">Cancelar</button></div></section>
