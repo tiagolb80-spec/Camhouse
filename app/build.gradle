@@ -15,4 +15,7 @@ android {
 dependencies {
     // Inferência de detecção de objetos no próprio aparelho.
     implementation 'com.google.mlkit:object-detection:17.0.2'
+    implementation 'androidx.media3:media3-exoplayer:1.5.1'
+    implementation 'androidx.media3:media3-exoplayer-rtsp:1.5.1'
+    implementation 'androidx.media3:media3-ui:1.5.1'
 }

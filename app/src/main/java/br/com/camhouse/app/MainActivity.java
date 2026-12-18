@@ -1,8 +1,10 @@
 package br.com.camhouse.app;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -31,13 +33,26 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setSupportMultipleWindows(false);
+        web.addJavascriptInterface(new CameraBridge(), "CamhouseBridge");
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient());
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
     }
 
-    @Override public void onBackPressed() {
-        super.onBackPressed();
+    private class CameraBridge {
+        @JavascriptInterface
+        public void openRtsp(String host, String port, String path) {
+            if (host == null || !host.matches("^(192\\.168\\.\\d{1,3}\\.\\d{1,3}|10\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}|172\\.(1[6-9]|2\\d|3[01])\\.\\d{1,3}\\.\\d{1,3})$")) return;
+            int p;
+            try { p = Integer.parseInt(port); } catch (Exception e) { p = 554; }
+            if (p < 1 || p > 65535) p = 554;
+            String safePath = (path == null || !path.startsWith("/") || path.contains(" ") || path.contains("..")) ? "/onvif1" : path;
+            Intent intent = new Intent(MainActivity.this, CameraPlayerActivity.class);
+            intent.putExtra("rtsp_url", "rtsp://" + host + ":" + p + safePath);
+            startActivity(intent);
+        }
     }
+
+    @Override public void onBackPressed() { super.onBackPressed(); }
 }
