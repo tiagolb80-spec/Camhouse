@@ -13,8 +13,43 @@ label{display:block;color:#a9b8ca;font-size:12px;margin:14px 0 6px}input,select{
 .notice{background:#2a2418;border:1px solid #554628;color:#e7c98c;border-radius:13px;padding:12px;font-size:12px;line-height:1.5;margin:12px 0}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#0e1520;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}.nav button{background:none;border:0;color:#8294aa;font-size:10px;display:grid;gap:4px;justify-items:center;padding:4px 12px}.nav button b{font-size:18px;font-weight:400}.nav button.active{color:#75baff}
 .page{display:none}.page.active{display:block}.hidden{display:none!important}.cloudstate{display:flex;align-items:center;gap:10px;margin-top:12px}.cloudstate i{width:9px;height:9px;border-radius:50%;background:var(--amber)}.small{font-size:11px;color:var(--muted);line-height:1.5}
+
+/* CAMHOUSE LUXURY SECURITY — identidade visual própria */
+:root{--bg:#030711;--panel:#080f1d;--panel2:#0d1a2b;--line:#17385d;--txt:#f4f8ff;--muted:#91a7c2;--blue:#18a8ff;--green:#36e6a0;--amber:#ffc86b}
+body{background:radial-gradient(ellipse at 50% -15%,#102b50 0%,#050b16 43%,#02050b 100%);font-family:Inter,system-ui,-apple-system,sans-serif;letter-spacing:.1px}
+header{padding:17px 20px 15px;background:rgba(3,8,17,.94);border-bottom:1px solid #12345a;box-shadow:0 8px 35px #0009;backdrop-filter:blur(18px)}
+.brand{gap:13px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#09294c,#087bd0 58%,#071b35);border:1px solid #36baff;box-shadow:0 0 22px #008cff55,inset 0 0 15px #54caff33;font-size:0;position:relative}
+.logo:before{content:'⌂';font-size:30px;font-weight:800;color:#eaf8ff;text-shadow:0 0 12px #38baff;line-height:1}
+h1{font-size:22px;letter-spacing:1.5px;font-weight:800;text-transform:uppercase}
+.sub{font-size:10px;letter-spacing:1.15px;text-transform:uppercase;color:#83a9d0}
+.status{border-color:#176a54;background:#08271f;color:#55efb2;letter-spacing:.8px;font-weight:750}
+main{padding:16px 15px 24px;max-width:720px}
+.sectionhead{margin:22px 2px 13px}.sectionhead h2{font-size:17px;letter-spacing:.25px}.muted{color:#8198b5}
+.grid{gap:12px}.cam{position:relative;overflow:hidden;background:linear-gradient(145deg,#10233a,#07101e 72%);border:1px solid #1b426b;border-radius:18px;min-height:148px;padding:15px;box-shadow:0 9px 25px #0005,inset 0 1px #ffffff0b}
+.cam:after{content:'';position:absolute;width:130px;height:130px;right:-48px;top:35px;border:1px solid #1a80c833;border-radius:50%;box-shadow:0 0 35px #087bd022;pointer-events:none}
+.camicon{background:linear-gradient(145deg,#123a61,#0b1b31);border:1px solid #28669b;color:#8bd5ff;box-shadow:0 0 14px #078bff22}
+.cam h3{font-size:14px;letter-spacing:.3px}.cam p{color:#8da8c7}.pill{background:#092b45;border:1px solid #15517a;color:#7fd0ff;letter-spacing:.55px;font-weight:700}
+.card{background:linear-gradient(145deg,#0c192a,#070e19);border:1px solid #1a3a5e;border-radius:19px;padding:17px;box-shadow:0 12px 28px #0004,inset 0 1px #ffffff09}
+.cardtitle{font-size:14px;letter-spacing:.25px}.btn{background:linear-gradient(110deg,#0879d5,#13b7ff);color:white;border:1px solid #55c8ff;box-shadow:0 5px 20px #008cff33;letter-spacing:.25px}
+.btn.secondary{background:linear-gradient(120deg,#102c49,#0b192b);color:#b9e4ff;border:1px solid #24557f;box-shadow:none}
+.btn.ghost{color:#8bd5ff;border-color:#28618f}.btn.danger{background:#29151f;color:#ff9ba9;border-color:#6a3444;box-shadow:none}
+input,select{background:#050c16;border-color:#203b59;border-radius:12px}input:focus,select:focus{border-color:#21adff;box-shadow:0 0 0 3px #149fff20}
+.choice button{background:#07111f;border-color:#1e3d5d}.choice button.active{background:linear-gradient(110deg,#0b4778,#0879c6);border-color:#32baff;color:white;box-shadow:0 0 17px #078dff38}
+.notice{background:#171b21;border-color:#4d432b;color:#e5ce9c}
+.nav{background:rgba(4,10,19,.97);border-top:1px solid #1b4168;box-shadow:0 -8px 28px #0008;backdrop-filter:blur(16px)}
+.nav button{font-size:10px;letter-spacing:.2px}.nav button b{font-size:19px}.nav button.active{color:#42baff;text-shadow:0 0 12px #149cff}
+.cloudstate i{box-shadow:0 0 9px currentColor}
+.hero{position:relative;overflow:hidden;border:1px solid #1765a0;border-radius:23px;padding:23px 20px 20px;margin:3px 0 22px;background:radial-gradient(ellipse at 75% 15%,#0b5790aa 0%,transparent 43%),linear-gradient(135deg,#071a30 0%,#050b16 62%,#071a2c 100%);box-shadow:0 12px 35px #007bff20,inset 0 1px #a4e4ff19}
+.hero:before{content:'';position:absolute;width:220px;height:220px;right:-55px;top:-85px;border:1px solid #32baff42;border-radius:50%;box-shadow:0 0 0 18px #168fff0b,0 0 0 38px #168fff08,0 0 55px #008cff20}
+.hero-kicker{font-size:10px;color:#7fcfff;letter-spacing:2px;text-transform:uppercase;font-weight:800}
+.hero h2{font-size:25px;line-height:1.12;margin:10px 0 8px;max-width:260px;letter-spacing:-.4px}
+.hero p{font-size:12px;color:#a2b9d4;line-height:1.55;margin:0;max-width:245px}
+.hero-mark{position:absolute;right:22px;top:36px;font-size:65px;color:#b5e8ff;text-shadow:0 0 18px #009dff,0 0 40px #007bff;opacity:.9}
+.hero-foot{display:flex;align-items:center;gap:8px;margin-top:18px;color:#53eab0;font-size:11px;font-weight:700;letter-spacing:.35px}
+.hero-foot i{width:7px;height:7px;background:#39e6a2;border-radius:50%;box-shadow:0 0 10px #39e6a2}
+@media(max-width:360px){.hero h2{font-size:22px}.hero-mark{right:13px;font-size:54px}}
 </style></head><body>
-<header><div class="brand"><div class="logo">◉</div><div><h1>Camhouse</h1><div class="sub">Sua segurança. Do seu jeito.</div></div><div class="status" id="topStatus">CONFIGURAÇÃO</div></div></header>
+<header><div class="brand"><div class="logo">⌂</div><div><h1>Camhouse</h1><div class="sub">Sua casa. Sua segurança. Seu controle.</div></div><div class="status" id="topStatus">CONFIGURAÇÃO</div></div></header>
 <main>
 <section class="page active" id="home">
 <div class="sectionhead"><div><h2>Visão geral</h2><div class="muted">Seu sistema de monitoramento</div></div><button class="btn" onclick="show('cameras')">+ Câmera</button></div>
