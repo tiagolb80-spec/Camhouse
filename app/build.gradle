@@ -11,3 +11,8 @@ android {
         versionName '1.0.0'
     }
 }
+
+dependencies {
+    // Inferência de detecção de objetos no próprio aparelho.
+    implementation 'com.google.mlkit:object-detection:17.0.2'
+}
