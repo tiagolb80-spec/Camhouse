@@ -70,7 +70,9 @@ public class CameraPlayerActivity extends Activity {
                     status.setText("Falha na transmissão: " + e.getErrorCodeName() + ". Verifique a conexão Wi-Fi e o endereço RTSP.");
                 }
             });
-            RtspMediaSource.Factory factory = new RtspMediaSource.Factory()\n                    .setForceUseRtpTcp(true)\n                    .setTimeoutMs(15000);
+            RtspMediaSource.Factory factory = new RtspMediaSource.Factory()
+                    .setForceUseRtpTcp(true)
+                    .setTimeoutMs(15000);
             player.setMediaSource(factory.createMediaSource(MediaItem.fromUri(url)));
             player.prepare();
             player.play();
