@@ -85,13 +85,14 @@ public class MainActivity extends Activity {
             String safePath = (path == null || !path.startsWith("/") || path.contains(" ") || path.contains("..")) ? "/onvif1" : path;
             String password = readCameraPassword(host);
             String auth = (username != null && !username.isEmpty() && !password.isEmpty()) ? Uri.encode(username) + ":" + Uri.encode(password) + "@" : "";
-            final String rtspUrl = "rtsp://" + auth + host + ":" + p + safePath;
+            final int rtspPort = p;
+            final String rtspUrl = "rtsp://" + auth + host + ":" + rtspPort + safePath;
             runOnUiThread(() -> {
                 try {
                     Intent intent = new Intent(MainActivity.this, CameraPlayerActivity.class);
                     intent.putExtra("rtsp_url", rtspUrl);
                     intent.putExtra("camera_host", host);
-                    intent.putExtra("camera_port", p);
+                    intent.putExtra("camera_port", rtspPort);
                     startActivity(intent);
                 } catch (Exception e) {
                     android.util.Log.e("Camhouse", "Falha ao abrir player RTSP", e);
