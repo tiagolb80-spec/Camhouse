@@ -7,6 +7,10 @@ import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.FrameLayout;
+import android.net.Uri;
+import java.net.Socket;
+import java.net.InetSocketAddress;
+import java.io.IOException;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.Player;
 import androidx.media3.common.PlaybackException;
@@ -24,6 +28,9 @@ public class CameraPlayerActivity extends Activity {
         getWindow().setStatusBarColor(Color.rgb(3,7,17));
         getWindow().setNavigationBarColor(Color.rgb(3,7,17));
         String url = getIntent().getStringExtra("rtsp_url");
+        String cameraHost = getIntent().getStringExtra("camera_host");
+        int cameraPort = getIntent().getIntExtra("camera_port", 554);
+        if (cameraHost == null && url != null) cameraHost = Uri.parse(url).getHost();
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -56,18 +63,42 @@ public class CameraPlayerActivity extends Activity {
             return;
         }
 
+        if (cameraHost == null || cameraHost.isEmpty()) {
+            status.setText("Não foi possível identificar o endereço da câmera.");
+            return;
+        }
+        status.setText("Verificando acesso à câmera na rede local…");
+        final String targetHost = cameraHost;
+        final int targetPort = cameraPort > 0 && cameraPort <= 65535 ? cameraPort : 554;
+        new Thread(() -> {
+            try (Socket socket = new Socket()) {
+                socket.connect(new InetSocketAddress(targetHost, targetPort), 3500);
+                runOnUiThread(() -> startRtspPlayer(url));
+            } catch (IOException e) {
+                android.util.Log.w("CamhouseRTSP", "Câmera inacessível em " + targetHost + ":" + targetPort, e);
+                runOnUiThread(() -> status.setText(
+                        "Câmera não encontrada em " + targetHost + ":" + targetPort +
+                        ". Se você está fora de casa, conecte o celular ao Wi-Fi da câmera. " +
+                        "Se já está em casa, confira se a câmera está ligada e se o IP não mudou."));
+            }
+        }, "Camhouse-connection-check").start();
+    }
+
+    private void startRtspPlayer(String url) {
         try {
             player = new ExoPlayer.Builder(this).build();
             playerView.setPlayer(player);
             player.addListener(new Player.Listener() {
                 @Override public void onPlaybackStateChanged(int s) {
-                    if (s == Player.STATE_BUFFERING) status.setText("Estabelecendo transmissão…");
+                    if (s == Player.STATE_BUFFERING) status.setText("Conectando ao fluxo RTSP…");
                     else if (s == Player.STATE_READY) status.setText("Transmissão ao vivo • conexão local");
                     else if (s == Player.STATE_ENDED) status.setText("A transmissão foi encerrada pela câmera.");
                 }
                 @Override public void onPlayerError(PlaybackException e) {
-                    android.util.Log.e("CamhouseRTSP", "Erro de reprodução RTSP", e);
-                    status.setText("Falha na transmissão: " + e.getErrorCodeName() + ". Verifique a conexão Wi-Fi e o endereço RTSP.");
+                    android.util.Log.e("CamhouseRTSP", "Erro de reprodução RTSP: " + e.getErrorCodeName(), e);
+                    String detail = e.getCause() == null ? "" : " (" + e.getCause().getClass().getSimpleName() + ")";
+                    status.setText("Falha RTSP: " + e.getErrorCodeName() + detail +
+                            ". A câmera foi alcançada, mas recusou ou não iniciou o fluxo. Confira usuário, senha e caminho RTSP.");
                 }
             });
             RtspMediaSource.Factory factory = new RtspMediaSource.Factory()
