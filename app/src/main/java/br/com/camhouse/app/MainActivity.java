@@ -90,6 +90,8 @@ public class MainActivity extends Activity {
                 try {
                     Intent intent = new Intent(MainActivity.this, CameraPlayerActivity.class);
                     intent.putExtra("rtsp_url", rtspUrl);
+                    intent.putExtra("camera_host", host);
+                    intent.putExtra("camera_port", p);
                     startActivity(intent);
                 } catch (Exception e) {
                     android.util.Log.e("Camhouse", "Falha ao abrir player RTSP", e);
